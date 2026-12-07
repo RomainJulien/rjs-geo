@@ -9,12 +9,13 @@
  * l'acceptation de conditions. Une fois par client, à faire avec lui.
  */
 
-export type Family = 'batiment' | 'taxi' | 'hebergement' | 'bien-etre' | 'services' | 'commerce';
+export type Family = 'batiment' | 'taxi' | 'hebergement' | 'loisirs' | 'bien-etre' | 'services' | 'commerce';
 
 export const FAMILY_LABEL: Record<Family, string> = {
   batiment: 'artisan du bâtiment',
   taxi: 'taxi / VTC',
   hebergement: 'hébergement touristique',
+  loisirs: 'loisirs et sorties',
   'bien-etre': 'bien-être',
   services: 'services et conseil',
   commerce: 'commerce en ligne',
@@ -55,11 +56,17 @@ export const DIRECTORIES: Directory[] = [
   // Taxi / VTC
   { name: 'Taxis conventionnés de l\'Assurance Maladie', url: 'https://www.ameli.fr', families: ['taxi'], priority: 'si', why: 'Si le taxi est conventionné CPAM : vérifier sa présence et ses coordonnées dans la liste de la caisse.' },
   { name: 'Page « taxis » de la commune de l\'ADS', families: ['taxi'], priority: 'utile', why: 'Beaucoup de mairies listent les taxis autorisés de la commune : lien local fort.', needs: 'Numéro d\'ADS.' },
-  { name: 'Office de tourisme', families: ['taxi', 'hebergement'], priority: 'essentiel', why: 'Rubrique transports ou hébergements de l\'office de tourisme : lien très crédible et visiteurs qualifiés.' },
+  { name: 'Office de tourisme', families: ['taxi', 'hebergement', 'loisirs'], priority: 'essentiel', why: 'Rubrique transports, hébergements ou activités de l\'office de tourisme : lien très crédible et visiteurs qualifiés.' },
 
   // Hébergement
   { name: 'Gîtes de France ou Clévacances', families: ['hebergement'], priority: 'si', why: 'Si le gîte est labellisé : fiche du label avec lien.' },
   { name: 'Agence départementale du tourisme', families: ['hebergement'], priority: 'utile', why: 'Souvent alimentée par l\'office de tourisme : vérifier que la fiche du gîte y remonte.' },
+
+  // Loisirs et sorties
+  { name: 'Tripadvisor', url: 'https://www.tripadvisor.fr/Owners', families: ['loisirs', 'hebergement'], priority: 'essentiel', why: 'Fiche d\'activité très consultée par les touristes et souvent reprise par les IA ; répondre aux avis.', needs: 'Revendication de la fiche (souvent déjà créée par un visiteur).' },
+  { name: 'Agenda des sorties et de l\'office de tourisme', families: ['loisirs'], priority: 'utile', why: 'Agendas locaux (office de tourisme, presse régionale, ville) : liens locaux et visibilité pour les animations.' },
+  { name: 'Annuaires d\'activités du métier', families: ['loisirs'], priority: 'utile', why: 'Annuaires spécialisés de l\'activité (escape games, karting, laser game…) : vérifier qu\'ils sont gratuits et sans échange de liens.' },
+  { name: 'CSE et organisateurs de séminaires', families: ['loisirs'], priority: 'si', why: 'Si l\'activité accueille des groupes d\'entreprise : pages partenaires des CSE, agences événementielles, offices de tourisme d\'affaires.' },
 
   // Bien-être
   { name: 'Resalib', url: 'https://www.resalib.fr', families: ['bien-etre'], priority: 'utile', why: 'Annuaire et prise de rendez-vous des praticiens du bien-être, fiche avec lien.' },
@@ -78,10 +85,12 @@ export function familyOf(opts: { metier?: string; types?: string[] }): Family {
   if (/couvreur|zingueur|charpentier|artisan|elag|serrur|plomb|electric|menuis|macon|construct|batiment/.test(m)) return 'batiment';
   if (/taxi|vtc/.test(m)) return 'taxi';
   if (/gite|location|heberg/.test(m)) return 'hebergement';
+  if (/escape|loisir|sortie|karting|laser|bowling/.test(m)) return 'loisirs';
   const t = (opts.types ?? []).join(' ');
   if (/RoofingContractor|Locksmith|GeneralContractor|HomeAndConstruction|Plumber|Electrician|HVAC|Roofing/.test(t)) return 'batiment';
   if (/TaxiService/.test(t)) return 'taxi';
   if (/Lodging|Accommodation|BedAndBreakfast|Campground/.test(t)) return 'hebergement';
+  if (/EntertainmentBusiness|AmusementPark|SportsActivityLocation|TouristAttraction|BowlingAlley/.test(t)) return 'loisirs';
   if (/HealthAndBeauty|DaySpa|BeautySalon/.test(t)) return 'bien-etre';
   if (/OnlineStore|Store/.test(t)) return 'commerce';
   return 'services';
@@ -225,7 +234,7 @@ export function buildCitationKit(opts: { nap: Nap; family: Family; host: string;
     '',
     `> ${long || TODO}`,
     '',
-    'Toujours mettre l\'adresse du site telle quelle, sans paramètre de suivi. Photos : logo carré, 3 à 5 photos réelles (chantiers, équipe, locaux), les mêmes partout.',
+    'Toujours mettre l\'adresse du site telle quelle, sans paramètre de suivi. Photos : logo carré, 3 à 5 photos réelles (réalisations, équipe, lieu), les mêmes partout.',
     '',
     `## 2. Où l'inscrire (${FAMILY_LABEL[family]})`,
     '',
