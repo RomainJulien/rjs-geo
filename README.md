@@ -248,7 +248,7 @@ Rien n'est acheté, rien n'est relié artificiellement entre sites clients.
 | `links <id\|all>` | vérifie que chaque page existe et contient toujours le lien ; `check` le signale aussi |
 | `sitemaps <id> [--remove <url>]` | sitemaps déclarés dans Search Console, avec les obsolètes (http, www, doublons, page déclarée par erreur) ; retrait sur demande |
 
-Familles : `batiment`, `taxi`, `hebergement`, `bien-etre`, `services`,
+Familles : `batiment`, `taxi`, `hebergement`, `loisirs`, `bien-etre`, `services`,
 `commerce`, déduites du métier RJS ou du type schema.org (`--famille` pour forcer).
 La liste des annuaires est dans `src/citations.ts` (`DIRECTORIES`) : une ligne à
 ajouter pour un nouvel annuaire ou un nouveau métier.

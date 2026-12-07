@@ -312,7 +312,8 @@ Pour un artisan, les liens utiles sont des **citations** cohérentes et de
   - selon le métier : bâtiment (Houzz, annuaire RGE, Qualibat, CAPEB/FFB, CMA,
     fournisseurs), taxi (liste CPAM des taxis conventionnés, page taxis de la
     commune, office de tourisme), hébergement (office de tourisme, labels,
-    agence départementale), bien-être (Resalib, CMA), services (LinkedIn, CCI,
+    agence départementale), loisirs (office de tourisme, Tripadvisor, agendas de sorties,
+    annuaires de l'activité, CSE), bien-être (Resalib, CMA), services (LinkedIn, CCI,
     réseaux d'entrepreneurs), boutique (Merchant Center, LinkedIn).
 - Les comptes se créent avec le client, une fois (SMS, courrier, CAPTCHA,
   conditions d'utilisation). Environ une heure par client.
